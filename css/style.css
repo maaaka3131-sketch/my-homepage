@@ -1,0 +1,362 @@
+﻿@charset "utf-8";
+
+html {
+	width: 1200px;
+	background-image: url(../images/background.jpg);
+	background-size: 1200px auto; /* 横幅1200px・高さ自動 */
+	margin: 0 auto;
+	background-position: center-top; /* 上下左右の中心に配置 */
+	background-repeat: repeat-y; /* 縦に繰り返す */
+}
+
+/************************* header **************************************************/
+.header {
+	position: relative;
+}
+
+.background-video {
+	width: 1200px;
+	height: auto;
+	background-position: center;
+	margin: 60px 100px;
+	clip-path: path("M 0 304 C 0 220 65 145 115 100 C 175 35 300 -10 390 3 C 475 15 550 0 640 10 C 735 20 755 65 830 115 C 920 160 1024 235 1024 304 C 1024 390 960 465 890 490 C 800 520 770 585 650 590 C 550 600 480 585 390 598 C 300 605 190 580 145 550 C 90 520 100 470 55 420 C 20 380 0 345 0 304 Z");
+}
+
+header .nav-png {
+	position: absolute;
+	top: 70px;
+	right: 100px;
+}
+
+header nav ul {
+	display: flex;
+	position: absolute;
+	top: 100px;
+	right: 160px;
+}
+
+header nav ul li a {
+    position: relative; /* 疑似要素:hoverのため */
+    display: inline-block; /* 疑似要素:hoverのため */
+    text-decoration: none;
+	font-size: 30px;
+	color: #191919;
+	margin-right: 25px;
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+	color: #191919;
+
+}
+
+header nav ul li:last-child a {
+	margin-right: 0;
+}
+
+header nav ul li a::after {
+  background-color: #fff; /* 下線の色 */
+  bottom: -4px; /* 要素の下端からの距離 */
+  content: ""; /* 要素に内容を追加 */
+  height: 2px; /* 下線の高さ */
+  left: 0; /* 要素の左端からの距離 */
+  position: absolute; /* 絶対位置指定 */
+  transform: scale(0, 1); /* 下線を横方向に0倍、縦方向に1倍に変形（非表示） */
+  transform-origin: center top; /* 変形の原点を中央上に指定 */
+  transition: transform .3s; /* 変形をアニメーション化 */
+  width: 100%; /* 要素の幅 */
+  border-radius: 3px;
+}
+/* リンクにホバーした際の下線の表示 */
+header nav ul li a:hover::after {
+  transform: scale(1, 1); /* 下線を横方向に1倍、縦方向に1倍に変形（表示） */
+}
+/************************* profile **************************************************/
+.profile {
+	position: relative;
+}
+
+#profile-href {
+	font-size: 58px;
+	text-align: left;
+	margin: 120px 0 32px 100px;
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+	color: #191919;
+}
+
+.profile-img {
+	display: inline-block;
+	margin-left: 100px;
+	position: relative;
+	z-index: 3;	
+}
+
+.profile-textimg {
+	position: absolute;
+	display: inline-block;
+	top: 160px;
+	right: 80px;
+	z-index: 1;	
+	transform: rotate(3deg);
+}
+
+.profile-text {
+	position: absolute;
+	top: 235px;
+	right: 150px;
+	z-index: 2;
+	transform: rotate(3deg);
+}
+
+.profile-text h6 {
+    font-family: "M PLUS 1p", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+	font-size: 20px;
+	color: #191919;
+	line-height: 2;
+}
+
+.profile-text p {
+    font-family: "Yomogi", cursive;
+    font-weight: 400;
+    font-style: normal;
+	font-size: 18px;
+	color: #191919;
+	line-height: 1.8;
+}
+
+.decoration-flower01 {
+	width: 180px;
+	height: auto;
+	position: absolute;
+	top: -80px;
+	right: 200px;
+    transform: rotate(-30deg);
+    animation-name: poyopoyo;
+    animation-duration: 2s;
+}
+
+.decoration-flower02 {
+	width: 120px;
+	height: auto;
+	position: absolute;
+	top: -160px;
+	right: 400px;
+    transform: rotate(50deg);
+    animation-name: poyopoyo;
+    animation-duration: 1.5s;
+}
+
+/*.decoration-flower03 {
+	width: 160px;
+	height: auto;
+	margin: 50px 0 0 100px;
+    transform: rotate(30deg);
+    animation-name: poyopoyo;
+    animation-duration: 1.5s;
+}*/
+
+.animation{
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes poyopoyo {
+  0%, 40%, 60%, 80% {
+    transform: scale(1.0);
+  }
+  50%, 70% {
+    transform: scale(0.95);
+  }
+}
+
+/************************* decoration **************************************************/
+.decoration {
+	width: 1200px;
+	padding-top: 170px;
+}
+
+.fuu01 {
+	margin-left: 100px;
+	padding-right: 61px;
+	animation-name: anim_s;
+    transform: rotate(10deg);
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+
+}
+
+.me01 {
+	margin-right: 61px;
+	animation-name: anim_s;
+    transform: rotate(10deg);
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+.fuu02 {
+	margin-right: 61px;
+	animation-name: anim_s;
+    transform: rotate(10deg);
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+
+}
+
+.me02 {
+	margin-right: 100px;
+	animation-name: anim_s;
+    transform: rotate(10deg);
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+}
+
+@keyframes anim_s {
+50% {
+    transform: rotate(-10deg);
+  }
+100% {
+    transform: rotate(10deg);
+  }
+}
+
+/************************* Advertising **************************************************/
+.advertising {
+	text-align: center;
+}
+
+#advertising-href {
+	font-size: 58px;
+	text-align: left;
+	margin: 220px 0 32px 100px;
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+	color: #191919;
+}
+
+.marqueer {
+	margin: 10px 0;
+	overflow: hidden;
+}
+.marqueer ul {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	width: max-content;
+}
+.marqueer ul li {
+	list-style: none;
+	padding: 50px; /* 余白 */
+}
+.marqueer img {
+	display: block;
+	height: 350px;
+	width: auto;
+}
+
+*,
+*:before,
+*:after {
+  -webkit-box-sizing: inherit;
+  box-sizing: inherit;
+}
+
+html {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  font-size: 62.5%;
+}
+
+.btn,
+a.btn,
+button.btn {
+  font-size: 1.6rem;
+  /*font-weight: 700;*/
+  line-height: 1.5;
+  position: relative;
+  display: inline-block;
+  padding: 1rem 4rem;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-transition: all 0.3s;
+  transition: all 0.3s;
+  text-align: center;
+  vertical-align: middle;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  color: #212529;
+  border-radius: 0.5rem;
+}
+
+a.btn-malformation {
+  font-size: 3rem;
+  font-family: "Unkempt", cursive;
+  font-weight: 700;
+  font-style: normal;
+
+  padding: 2.5rem 3.5rem;
+
+  color: #fff;
+  border-radius: 100% 80px / 80px 100%;
+  background-color: rgba(45, 167, 224, 0.7);
+}
+
+a.btn-malformation:hover {
+  color: rgba(45, 167, 224, 0.7);
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 60% 80% / 100% 80%;
+}
+
+/************************* graphic **************************************************/
+.graphic {
+	text-align: center;
+}
+
+#graphic-href {
+	font-size: 58px;
+	text-align: left;
+	margin: 150px 0 32px 100px;
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+	color: #191919;
+}
+
+.slider {
+	margin: 10px 0;
+	overflow: hidden;
+}
+.slider ul {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	width: max-content;
+}
+.slider ul li {
+	list-style: none;
+	padding: 50px; /* 余白 */
+}
+.slider img {
+	display: block;
+	height: 350px;
+	width: auto;
+}
+
+/************************* footer **************************************************/
+footer video {
+	width: 1200px;
+	height: auto;
+	margin-top: 220px;
+}
+
+
+
+
+

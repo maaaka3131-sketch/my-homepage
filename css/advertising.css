@@ -1,0 +1,171 @@
+﻿@charset "utf-8";
+
+html {
+	width: 1200px;
+	background-image: url(../images/link.jpg);
+	background-size: 1200px auto; /* 横幅1200px・高さ自動 */
+	margin: 0 auto;
+	background-position: center-top; /* 上下左右の中心に配置 */
+	background-repeat: no-repeat; /* 繰り返さない */
+}
+
+/************************* header **************************************************/
+.header {
+	position: relative;
+	height: 170px;
+}
+
+header .nav-png {
+	position: absolute;
+	top: 70px;
+	right: 100px;
+}
+
+header nav ul {
+	display: flex;
+	position: absolute;
+	top: 100px;
+	right: 150px;
+}
+
+header nav ul li a {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+	font-size: 30px;
+	color: #191919;
+	margin-right: 25px;
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+	color: #191919;
+
+}
+
+header nav ul li:nth-child(2) a {
+	margin-right: 20px;
+}
+
+header nav ul li:last-child a {
+	margin-right: 0;
+}
+
+header nav ul li a::after {
+  background-color: #fff; /* 下線の色 */
+  bottom: -4px; /* 要素の下端からの距離 */
+  content: ""; /* 要素に内容を追加 */
+  height: 2px; /* 下線の高さ */
+  left: 0; /* 要素の左端からの距離 */
+  position: absolute; /* 絶対位置指定 */
+  transform: scale(0, 1); /* 下線を横方向に0倍、縦方向に1倍に変形（非表示） */
+  transform-origin: center top; /* 変形の原点を中央上に指定 */
+  transition: transform .3s; /* 変形をアニメーション化 */
+  width: 100%; /* 要素の幅 */
+  border-radius: 3px;
+}
+/* リンクにホバーした際の下線の表示 */
+header nav ul li a:hover::after {
+  transform: scale(1, 1); /* 下線を横方向に1倍、縦方向に1倍に変形（表示） */
+}
+
+header nav ul .no-hover {
+	pointer-events: none;
+}
+
+/************************* Advertising **************************************************/
+h1 {
+	font-size: 58px;
+	text-align: left;
+	margin: 32px 0 52px 100px;
+    font-family: "Unkempt", cursive;
+    font-weight: 700;
+    font-style: normal;
+    color: #191919;
+}
+
+.contents {
+	display: flex;
+    flex-wrap: wrap; /* 折り返しを有効にする */
+    gap: 60px 50px;
+}
+
+.box {
+  height: 350px;
+  overflow: hidden;
+  position: relative;
+  width: 475px;
+}
+
+/* 画像のスタイル */
+.box img {
+  height: 350px;
+  left: 0;
+  position: absolute;
+  width: 475px;
+}
+/* 2枚目の画像は最初左に隠す */
+.box img:last-of-type {
+  left: -100%;
+  transition: left .7s;
+}
+/* hoverすると2枚目の画像が左からスライドする */
+.box:hover img {
+  left: 0;
+}
+/* テキストのスタイル */
+.title {
+	display: inline-block;
+	margin-top: 32px;
+	position: relative;
+	width: 475px;
+	color: #191919;
+}
+
+p {
+    font-family: "Zen Maru Gothic", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+	font-size: 16px;
+	color: #191919;
+	line-height: 1.5;
+	letter-spacing: 1.5px;
+}
+
+.space-left {
+	margin-left: 100px;
+}
+
+.contents02 {
+	display: flex;
+}
+
+.box02{
+	margin-top: 70px;
+	margin-bottom: 70px;
+}
+
+.box02 .img-left {
+	margin-left: 197px;
+}
+
+.box02 .img-right {
+	margin-left: 173px;
+}
+.title02 {
+	margin-top: 32px;
+	width: 475px;
+}
+
+.text-left {
+	margin-left: 100px;
+}
+
+.text-right {
+	margin-left: 75px;
+}
+/************************* footer **************************************************/
+
+
+
+
+

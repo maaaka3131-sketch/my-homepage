@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ポートフォリオ｜Portfolio</title>
+<meta name="description" content="ポートフォリオWEBサイトです。">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@700&family=Unkempt:wght@700&family=Yomogi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+
+<script>
+window.addEventListener('load', function () {
+	const marquee = document.querySelector('.marqueer ul'); // ul要素
+	const items = Array.from(marquee.children);             // 子要素
+	const speedSeconds = 30;                                // スクロール1回にかかる秒数
+	const direction = 'left';                               // 'left' または 'right'
+
+	// 無限スクロール用に複製
+	items.forEach(item => marquee.appendChild(item.cloneNode(true)));
+
+	let marqueeWidth = marquee.scrollWidth / 2;
+	let pos = direction === 'left' ? 0 : -marqueeWidth;
+	const pixelsPerFrame = marqueeWidth / (speedSeconds * 60);
+
+	function animate() {
+		pos += direction === 'left' ? -pixelsPerFrame : pixelsPerFrame;
+
+		// 無限ループ
+		if (pos <= -marqueeWidth) pos += marqueeWidth;
+		if (pos >= 0) pos -= marqueeWidth;
+
+		marquee.style.transform = `translateX(${pos}px)`;
+		requestAnimationFrame(animate);
+	}
+
+	animate();
+});
+</script>
+
+<script>
+window.addEventListener('load', function () {
+	const marquee = document.querySelector('.slider ul'); // ul要素
+	const items = Array.from(marquee.children);             // 子要素
+	const speedSeconds = 30;                                // スクロール1回にかかる秒数
+	const direction = 'right';                               // 'left' または 'right'
+
+	// 無限スクロール用に複製
+	items.forEach(item => marquee.appendChild(item.cloneNode(true)));
+
+	let marqueeWidth = marquee.scrollWidth / 2;
+	let pos = direction === 'left' ? 0 : -marqueeWidth;
+	const pixelsPerFrame = marqueeWidth / (speedSeconds * 60);
+
+	function animate() {
+		pos += direction === 'left' ? -pixelsPerFrame : pixelsPerFrame;
+
+		// 無限ループ
+		if (pos <= -marqueeWidth) pos += marqueeWidth;
+		if (pos >= 0) pos -= marqueeWidth;
+
+		marquee.style.transform = `translateX(${pos}px)`;
+		requestAnimationFrame(animate);
+	}
+
+	animate();
+});
+</script>
+
+</head>
+
+
+<header class="clearfix header">
+	<video class="background-video" src="images/mymovie.mp4" autoplay muted loop></video>
+
+	<img class="nav-png" src="images/nav.png" alt="nav">
+	
+	<nav>
+		<ul>
+			<li><a href="#">TOP</a></li>
+			<li><a href="#profile-href">Profile</a></li>
+			<li><a href="#advertising-href">Advertising</a></li>
+			<li><a href="#graphic-href">Graphic</a></li>
+		</ul>
+	</nav>
+	
+</header>
+
+<body>
+	<div class="clearfix profile">
+		<h3 id="profile-href">Profile</h3>
+		
+		<div clas="profile-box">
+			<img class="profile-img" src="images/profile.JPG" alt="profile-image">
+			<img class="profile-textimg" src="images/profiletext.png" alt="profile-text">
+			<div class="profile-text">
+				<h6>1.&ensp;行動力<h6>
+				<p>気になったことは自分で調べ、<br>
+				まずはやってみる ! </p>
+				<h6>2.&ensp;好奇心<h6>
+				<p>新しい機能や表現に興味を持ち、<br>
+				積極的に試してみる ! </p>
+				<h6>3.&ensp;継続力<h6>
+				<p>興味を持ったことを大切にし、<br>
+				コツコツと続けていく ! </p>
+			</div>
+		</div>
+		
+		<img class="decoration-flower01 animation" src="images/flower.png" alt="decoration-flower"><!-- 装飾・花 -->
+		<img class="decoration-flower02 animation" src="images/flower.png" alt="decoration-flower"><!-- 装飾・花 -->
+		<!--<img class="decoration-flower03 animation" src="images/flower.png" alt="decoration-flower">-->
+	</div><!-- .profile -->
+	
+	<div class="decoration">
+		<img class="fuu01" src="images/fuu.png" alt="decoration">
+		<img class="me01" src="images/me.png" alt="decoration">
+		<img class="fuu02" src="images/fuu.png" alt="decoration">
+		<img class="me02" src="images/me.png" alt="decoration">
+	</div><!-- .decoration -->
+	
+	<div class="clearfix advertising">
+		<h3 id="advertising-href">Advertising</h3>
+		
+		<div class="marqueer">
+			<ul>
+				<li><img src="images/sunglasses_mock.jpg" alt="slider-sunglasses"></li>
+				<li><img src="images/icecream_mock.jpg" alt="slider-icecream"></li>
+				<li><img src="images/furnituremock.jpg" alt="slider-furniture"></li>
+				<li><img src="images/ringmock.jpg" alt="slider-ring"></li>
+				<li><img src="images/glamping.jpg" alt="slider-gramping"></li>
+				<li><img src="images/losion.jpg" alt="slider-losion"></li>
+			</ul>
+		</div>
+		
+		<a href="advertising.html" class="btn btn-malformation">more</a>
+	</div><!-- .advertising -->
+	
+	<div class="graphic">
+		<h3 id="graphic-href">Graphic</h3>
+		
+		<div class="slider">
+			<ul>
+				<li><img src="images/businesscard.png" alt="mock-img"></li>
+				<li><img src="images/cheese.jpg" alt="mock-img"></li>
+				<li><img src="images/kissa.jpg" alt="mock-img"></li>
+				<li><img src="images/coffee.jpg" alt="mock-img"></li>
+				<li><img src="images/leafret.jpg" alt="mock-img"></li>
+				<li><img src="images/cakebox.jpg" alt="mock-img"></li>
+			</ul>
+		</div>
+		
+		<a href="graphic.html" class="btn btn-malformation">more</a>
+	</div><!-- .graphic -->
+</body>
+
+<footer>
+	<video src="images/mymovie.mp4" autoplay muted loop></video>
+</footer>
+
+</html>
